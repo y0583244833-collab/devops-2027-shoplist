@@ -3,7 +3,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim                  # which resource requests persistent storage? (three words, no spaces)
 metadata:
   name: postgres-pvc        # postgres-deployment requests the storage by this exact name
-  namespace: shoplist
+  namespace: {{ .Release.Namespace }}
 spec:
   accessModes:
     - ReadWriteOnce                  # only one node writes at a time
