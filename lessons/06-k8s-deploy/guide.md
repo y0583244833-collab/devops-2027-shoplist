@@ -62,7 +62,7 @@ kubectl get nodes
   localhost:30080
         │
 ┌───────┼──────────────── cluster (docker-desktop) ────────────────────────┐
-│       │                    namespace: shoplist                           │
+│       │                    namespace: {{ .Release.Namespace }}                           │
 │       ▼                                                                  │
 │  Service frontend ──▶ pod frontend (Nginx)                               │
 │  (NodePort 30080)          │  /api/stats        │  /api/...            │
@@ -108,7 +108,7 @@ apiVersion: v1          # איזו גרסה של ה-API מכירה את הסוג
 kind: Service           # מה זה: Deployment, Service, Secret...
 metadata:               # השם, ובאיזה namespace
   name: backend
-  namespace: shoplist
+  namespace: {{ .Release.Namespace }}
 spec:                   # המצב הרצוי. כאן כל סוג שונה
   ...
 ```
@@ -371,7 +371,7 @@ apiVersion: v1
 kind: Secret
 metadata:
   name: postgres-secret
-  namespace: shoplist
+  namespace: {{ .Release.Namespace }}
 type: Opaque
 data:
   POSTGRES_DB: c2hvcGxpc3Q=
@@ -403,7 +403,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: postgres-init
-  namespace: shoplist
+  namespace: {{ .Release.Namespace }}
 data:
   init.sql: |
     CREATE TABLE IF NOT EXISTS products (
@@ -432,7 +432,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: postgres-pvc
-  namespace: shoplist
+  namespace: {{ .Release.Namespace }}
 spec:
   accessModes:
     - ReadWriteOnce
@@ -465,7 +465,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: postgres
-  namespace: shoplist
+  namespace: {{ .Release.Namespace }}
 spec:
   replicas: 1
   selector:
@@ -523,7 +523,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: postgres
-  namespace: shoplist
+  namespace: {{ .Release.Namespace }}
 spec:
   selector:
     app: postgres
@@ -564,7 +564,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: backend
-  namespace: shoplist
+  namespace: {{ .Release.Namespace }}
 spec:
   replicas: 1
   selector:
@@ -622,7 +622,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: backend
-  namespace: shoplist
+  namespace: {{ .Release.Namespace }}
 spec:
   selector:
     app: backend
@@ -678,7 +678,7 @@ apiVersion: apps/v1
 kind: ____
 metadata:
   name: ____
-  namespace: shoplist
+  namespace: {{ .Release.Namespace }}
 spec:
   replicas: 1
   selector:
@@ -754,7 +754,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: stats
-  namespace: shoplist
+  namespace: {{ .Release.Namespace }}
 spec:
   replicas: 1
   selector:
@@ -791,7 +791,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: stats
-  namespace: shoplist
+  namespace: {{ .Release.Namespace }}
 spec:
   selector:
     app: stats
@@ -809,7 +809,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: frontend
-  namespace: shoplist
+  namespace: {{ .Release.Namespace }}
 spec:
   replicas: 1
   selector:
@@ -837,7 +837,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: frontend
-  namespace: shoplist
+  namespace: {{ .Release.Namespace }}
 spec:
   type: NodePort
   selector:
@@ -959,7 +959,7 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: shoplist
-  namespace: shoplist
+  namespace: {{ .Release.Namespace }}
 spec:
   rules:
     - host: shop.example.com

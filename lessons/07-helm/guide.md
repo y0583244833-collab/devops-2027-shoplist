@@ -296,7 +296,7 @@ helm template shop ./helm/shoplist
 בכל 11 הקבצים, משנות את השורה:
 
 ```yaml
-  namespace: shoplist
+  namespace: {{ .Release.Namespace }}
 ```
 
 ל:
