@@ -1,0 +1,17 @@
+
+imagePullPolicy: IfNotPresent   # a commit id never changes, so a local copy is safe
+
+backend:
+  image:
+    repository: ghcr.io/y0583244833-collab/shoplist-backend
+    tag: latest                 
+
+stats:
+  image:
+    repository: ghcr.io/y0583244833-collab/shoplist-stats
+    tag: latest
+
+frontend:
+  image:
+    repository: ghcr.io/y0583244833-collab/shoplist-frontend
+    tag: latest
